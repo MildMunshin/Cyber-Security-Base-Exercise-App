@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ thread.title }} - SixSevenForum</title>
+</head>
+<body>
+    <h1>{{ thread.title }}</h1>
+
+    <p>By {{ thread.author.username }}</p>
+    <p>{{ thread.created_at }}</p>
+
+    <div>
+        {{ thread.content }}
+    </div>
+
+    <hr>
+
+    <h2>Messages</h2>
+
+    {% for comment in comments %}
+        <div>
+            <p><strong>{{ comment.author.username }}</strong></p>
+            <p>{{ comment.created_at }}</p>
+            <p>{{ comment.content }}</p>
+        </div>
+        <hr>
+    {% empty %}
+        <p>No messages yet.</p>
+    {% endfor %}
+
+    <h2>Post a message</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="content" placeholder="Write your message..." required></textarea>
+        <br>
+        <button type="submit">Post message</button>
+    </form>
+
+    {% if thread.author == user %}
+        <p>
+            <a href="{% url 'edit_thread' thread_id=thread.id %}">
+                Edit thread
+            </a>
+        </p>
+    {% endif %}
+
+    <p>
+        <a href="{% url 'home' %}">Back to home</a>
+    </p>
+</body>
+</html>

@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "polls",
+    "django_extensions",
 ]
 
 MIDDLEWARE = [
@@ -69,6 +70,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "mysite.wsgi.application"
 
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
@@ -126,3 +129,34 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+
+    "handlers": {
+        "security_file": {
+            "level": "INFO",
+            "class": "logging.FileHandler",
+            "filename": BASE_DIR / "security.log",
+        },
+    },
+
+    "loggers": {
+        "polls.forms": {
+            "handlers": ["security_file"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}
+
+# A02: CRYPTOGRAPHIC FAILURES
+
+# VULNERABLE VERSION:
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
+
+# FIXED VERSION:
+# SESSION_COOKIE_SECURE = True
+# CSRF_COOKIE_SECURE = True

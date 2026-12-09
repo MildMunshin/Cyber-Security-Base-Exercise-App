@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>SixSevenForum</title>
+    </head>
+
+
+    <body>
+		<h1>SixSevenForum</h1>
+
+        <table>
+		<tr>
+		<th style="text-align:left">Username: <td>{{user.username}} 
+		<tr>
+		</table>
+
+
+        <form action='logout/' method="POST">
+			{% csrf_token %}
+            <input type="submit" value="Logout"/>
+        </form>
+
+        <h2>Search threads</h2>
+
+        <form method="get" action="{% url 'search_threads' %}">
+            <input
+                type="text"
+                name="q"
+                placeholder="Search threads..."
+            >
+            <button type="submit">Search</button>
+        </form>
+		
+    </body>
+    <body>
+        <h2>Add threads</h2>
+        <form action="{% url 'add_thread' %}" method="POST">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Title" required>
+            <textarea name="content" placeholder="Content" required></textarea>
+            <button type="submit">Create New Thread</button>
+        </form>
+    </body>
+    <body>
+        <h2>THREADS</h2>
+
+        {% for thread in threads %}
+            <h3>
+                <a href="{% url 'thread_detail' thread_id=thread.id %}">
+                    {{ thread.title }}
+                </a>
+            </h3>
+            <p>By {{ thread.author.username }}</p>
+        {% empty %}
+            <p>No threads yet.</p>
+        {% endfor %}
+    </body>
+</html>

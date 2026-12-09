@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - SixSevenForum</title>
+</head>
+<body>
+    <h2>Login</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+
+    <script>
+        const remaining = Number(
+            "{{ form.lockout_seconds_remaining|default:0 }}"
+        );
+
+        if (remaining > 0) {
+            setTimeout(() => {
+                window.location.reload();
+            }, remaining * 1000);
+        }
+    </script>
+</body>
+</html>

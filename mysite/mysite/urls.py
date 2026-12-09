@@ -18,8 +18,33 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from polls import views
+from django.contrib.auth.views import LoginView, LogoutView
+from polls.forms import CustomLoginForm
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", views.homeView)
+    path("", views.homePageView, name="home"),
+
+    # VULNERABLE VERSION:
+    path("login/", LoginView.as_view(template_name="login.html"), name="login"),
+
+    # FIXED VERSION:
+    # path(
+    #     "login/",
+    #     LoginView.as_view(
+    #         template_name="login.html",
+    #         authentication_form=CustomLoginForm
+    #     ),
+    #     name="login"
+    # ),
+
+    path("logout/", LogoutView.as_view(next_page="/"), name="logout"),
+    path("thread/<int:thread_id>/", views.threadDetailView, name="thread_detail"),
+    path("add_thread/", views.add_thread, name="add_thread"),
+    path(
+        "thread/<int:thread_id>/edit/",
+        views.edit_thread,
+        name="edit_thread"
+    ),
+    path("search/", views.search_threads, name="search_threads"),
 ]

@@ -1,0 +1,26 @@
+<h1>Search threads</h1>
+
+<form method="get" action="{% url 'search_threads' %}">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search threads...">
+    <button type="submit">Search</button>
+</form>
+
+<h2>Results</h2>
+
+{% if threads %}
+    {% for thread in threads %}
+        <article>
+            <h3>
+                <a href="{% url 'thread_detail' thread.id %}">
+                    {{ thread.title }}
+                </a>
+            </h3>
+            <p>{{ thread.content }}</p>
+            <p>Posted by {{ thread.author.username }}</p>
+        </article>
+    {% endfor %}
+{% else %}
+    <p>No matching threads found.</p>
+{% endif %}
+
+<p><a href="{% url 'home' %}">Back to home</a></p>
