@@ -49,7 +49,7 @@ def threadDetailView(request, thread_id):
 
             return redirect("thread_detail", thread_id=thread.id)
 
-    comments = thread.comments.all().order_by("-created_at")
+    comments = thread.comments.all().order_by("created_at")
 
     return render(request, "thread.html", {
         "thread": thread,
@@ -61,15 +61,15 @@ def edit_thread(request, thread_id):
 
     # VULNERABLE VERSION:
     # Retrieves the thread without checking ownership.
-    # thread = get_object_or_404(Thread, id=thread_id)
+    thread = get_object_or_404(Thread, id=thread_id)
 
     # FIXED VERSION:
     # Only allows the author of the thread to access it.
-    thread = get_object_or_404(
-        Thread,
-        id=thread_id,
-        author=request.user
-    )
+    # thread = get_object_or_404(
+    #     Thread,
+    #     id=thread_id,
+    #     author=request.user
+    # )
 
     if request.method == "POST":
         thread.title = request.POST.get("title", "").strip()

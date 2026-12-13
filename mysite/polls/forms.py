@@ -38,11 +38,13 @@ class CustomLoginForm(AuthenticationForm):
             attempts = cache.get(cache_key, 0) + 1
             cache.set(cache_key, attempts, timeout=LOCKOUT_SECONDS)
 
-            logger.warning(
-                "Failed login attempt for username '%s'. Attempt number: %s",
-                username,
-                attempts
-            )
+            # FIXED VERSION:
+            # Adds a console warning for each failed login attempt.
+            # logger.warning(
+            #     "Failed login attempt for username '%s'. Attempt number: %s",
+            #     username,
+            #     attempts
+            # )
 
             if attempts >= MAX_ATTEMPTS:
                 locked_until = time.time() + LOCKOUT_SECONDS
@@ -52,10 +54,12 @@ class CustomLoginForm(AuthenticationForm):
                     timeout=LOCKOUT_SECONDS
                 )
 
-                logger.warning(
-                    "Account '%s' temporarily locked after repeated failed logins.",
-                    username
-                )
+                # FIXED VERSION:
+                # Adds a console warning when an account is temporarily locked after repeated failed logins.
+                # logger.warning(
+                #     "Account '%s' temporarily locked after repeated failed logins.",
+                #     username
+                # )
 
             raise
 
