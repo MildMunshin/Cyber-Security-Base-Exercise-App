@@ -63,6 +63,6 @@ python3 manage.py runserver
 
 Open the application in your browser:
 
-http://127.0.0.1:8000/
+[http://localhost:8000/](http://localhost:8000/)
 
 Log in using one of the test accounts created in the previous step.
