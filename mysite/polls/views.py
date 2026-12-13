@@ -61,15 +61,15 @@ def edit_thread(request, thread_id):
 
     # VULNERABLE VERSION:
     # Retrieves the thread without checking ownership.
-    thread = get_object_or_404(Thread, id=thread_id)
+    # thread = get_object_or_404(Thread, id=thread_id)
 
     # FIXED VERSION:
     # Only allows the author of the thread to access it.
-    # thread = get_object_or_404(
-    #     Thread,
-    #     id=thread_id,
-    #     author=request.user
-    # )
+    thread = get_object_or_404(
+        Thread,
+        id=thread_id,
+        author=request.user
+    )
 
     if request.method == "POST":
         thread.title = request.POST.get("title", "").strip()
@@ -82,34 +82,6 @@ def edit_thread(request, thread_id):
         "thread": thread
     })
 
-# @login_required
-# def search_threads(request):
-#     query = request.GET.get("q", "")
-
-#     # VULNERABLE VERSION:
-#     sql = f"""
-#         SELECT id
-#         FROM polls_thread
-#         WHERE title LIKE '%{query}%'
-#     """
-
-#     with connection.cursor() as cursor:
-#         cursor.execute(sql)
-#         thread_ids = [row[0] for row in cursor.fetchall()]
-
-#     threads = Thread.objects.filter(id__in=thread_ids)
-
-#     return render(request, "search_results.html", {
-#         "threads": threads,
-#         "query": query
-#     })
-
-    # FIXED VERSION:
-    # threads = Thread.objects.filter(title__icontains=query)
-    # return render(request, "search_results.html", {
-    #     "threads": threads,
-    #     "query": query
-    # })
 
 @login_required
 def search_threads(request):

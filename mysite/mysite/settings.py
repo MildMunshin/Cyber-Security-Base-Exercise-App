@@ -147,7 +147,7 @@ LOGGING = {
             "handlers": ["security_file"],
             "level": "INFO",
             "propagate": False,
-        },
+        },  
     },
 }
 
